@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Study Scheduler</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Smart Study Scheduler</h1>
+  <p class="mute">Add your exams. Get a daily timetable that puts the most urgent subject first.</p>
+  <p id="sample" class="mute" hidden>These are example subjects and dates. <button class="link" id="clear">Clear them and add yours</button></p>
+  <div class="counts" id="counts"></div>
+  <div class="grid">
+    <div class="stack">
+      <section>
+        <h2 id="formTitle">Add a subject</h2>
+        <form id="form">
+          <label for="name">Subject<input id="name" required maxlength="40" placeholder="e.g. Data Structures"></label>
+          <label for="exam">Exam date<input id="exam" type="date" required></label>
+          <div class="two">
+            <label for="hours">Hours needed<input id="hours" type="number" min="1" max="200" required value="8"></label>
+            <label for="level">Difficulty<select id="level"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></label>
+          </div>
+          <div class="row"><button id="save">Add subject</button><button type="button" class="ghost" id="cancel" hidden>Cancel</button></div>
+        </form>
+      </section>
+      <section><h2>Your subjects</h2><div id="list"></div></section>
+      <section>
+        <h2>Focus timer</h2>
+        <div id="clock">25:00</div>
+        <p class="mute" id="mode">25 minutes study, then 5 minutes break</p>
+        <div class="row"><button id="start">Start</button><button class="ghost" id="reset">Reset</button></div>
+      </section>
+    </div>
+    <section>
+      <div class="top"><h2>Your timetable</h2></div>
+      <div class="two">
+        <label for="perDay">Study hours per day<input id="perDay" type="number" min="1" max="12"></label>
+        <label for="rest">Rest day<select id="rest"></select></label>
+      </div>
+      <p id="warn" class="alert"></p>
+      <p class="mute">Each block is 1 hour. Tick today's blocks as you finish them.</p>
+      <div id="plan"></div>
+    </section>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
